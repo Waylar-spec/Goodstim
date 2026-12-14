@@ -6,6 +6,7 @@ import Image from "next/image";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import Icon from "./Icon";
+import ProductScroll from "./ProductScroll";
 import OmnibusNote from "./OmnibusNote";
 import { useCart } from "../lib/cart";
 import { PRODUCTS, getAccessories, formatPrice } from "../lib/products";
@@ -165,9 +166,9 @@ export default function ShopClient() {
             {/* Purchase card */}
             <div className="lg:col-span-5 space-y-10 lg:sticky lg:top-32">
               <div className="space-y-4">
-                <span className="px-3 py-1 bg-soft-mint text-secondary text-xs font-semibold tracking-wide rounded-full">EDYCJA PREMIUM</span>
+                <span className="px-3 py-1 bg-soft-mint text-secondary text-xs font-semibold tracking-wide rounded-full">Stymulator nerwu błędnego (tVNS)</span>
                 <h1 className="font-montserrat text-[32px] leading-[40px] font-semibold tracking-[-0.01em] text-primary">GoodStim VNS One</h1>
-                <p className="text-lg leading-7 text-on-surface-variant">Najbardziej zaawansowany stymulator nerwu błędnego do codziennej optymalizacji balansu autonomicznego.</p>
+                <p className="text-lg leading-7 text-on-surface-variant">Zakładasz na kark, włączasz i odpoczywasz. 4 tryby, 4-minutowa sesja, pilot w zestawie.</p>
                 <div className="flex items-center gap-2">
                   <Stars rating={aggregate.score} />
                   <span className="text-sm text-on-surface-variant">{aggregate.score.toFixed(1)} ({aggregate.count} opinii)</span>
@@ -220,7 +221,10 @@ export default function ShopClient() {
               <div className="space-y-4">
                 <h3 className="font-montserrat text-xl font-semibold text-primary">Kluczowe Parametry</h3>
                 {[
-                  { label: "Kompatybilność", value: "iOS, Android, Apple Health" },
+                  { label: "Sesja", value: "4 minuty, wyłącza się sama" },
+                  { label: "Tryby", value: "Relaksacja, Sen, Skupienie, Regeneracja" },
+                  { label: "Sterowanie", value: "Pilot w zestawie + przycisk M" },
+                  { label: "Ładowanie", value: "USB, ok. 1 godziny" },
                   { label: "Materiał", value: "Hipoalergiczny silikon, przyjazny dla skóry" },
                 ].map((row) => (
                   <div key={row.label} className="flex justify-between py-3 border-b border-outline-variant/10">
@@ -228,58 +232,51 @@ export default function ShopClient() {
                     <span className="text-sm font-semibold text-right max-w-[180px]">{row.value}</span>
                   </div>
                 ))}
-                {/* VNS intensity visualizer */}
-                <div className="py-3 border-b border-outline-variant/10 space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-base text-on-surface-variant">Intensywność stymulacji</span>
-                    <span className="text-sm font-semibold">1 – 50 mA</span>
-                  </div>
-                  <div className="vns-progress-track">
-                    <div className="vns-progress-fill" style={{ width: "72%" }} />
-                  </div>
-                  <div className="flex justify-between text-[10px] font-semibold text-outline uppercase tracking-widest">
-                    <span>Relax</span><span>Focus</span><span>Deep</span><span>Max</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
 
+        </div>
+
+        <div className="mt-24">
+          <ProductScroll />
+        </div>
+
+        <div className="max-w-[1280px] mx-auto px-6 md:px-16">
           {/* BOX CONTENTS */}
           <section className="mt-40 space-y-12">
             <div className="text-center space-y-4">
               <h2 className="font-montserrat text-[32px] leading-[40px] font-semibold tracking-[-0.01em] text-primary">Co znajdziesz w pudełku</h2>
-              <p className="text-lg leading-7 text-on-surface-variant max-w-2xl mx-auto">Wszystko, czego potrzebujesz, aby rozpocząć swoją podróż ku lepszemu samopoczuciu od pierwszego dnia.</p>
+              <p className="text-lg leading-7 text-on-surface-variant max-w-2xl mx-auto">Wszystko, czego potrzebujesz do pierwszej sesji — od razu po rozpakowaniu.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="md:col-span-2 p-8 bg-tech-blue rounded-[32px] text-white overflow-hidden relative group">
-                <div className="relative z-10 space-y-4">
-                  <span className="text-xs font-semibold text-vibrant-teal uppercase tracking-widest">Główny Moduł</span>
-                  <h3 className="font-montserrat text-2xl font-semibold">GoodStim VNS One</h3>
-                  <p className="text-on-primary-container leading-relaxed text-sm">Precyzyjnie skalibrowane impulsy elektryczne dostosowane do stymulacji nerwu błędnego — 4 tryby, regulowana intensywność 0–10 mA.</p>
-                </div>
-                <div className="absolute -right-10 -bottom-10 w-64 h-64 opacity-20 group-hover:opacity-40 transition-opacity">
-                  <Icon name="settings_input_antenna" className="text-[200px]" fill />
-                </div>
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              <div className="relative aspect-[4/3] rounded-[32px] overflow-hidden bg-[#F3EEE6]">
+                <Image
+                  src="/lifestyle/w-pudelku.webp"
+                  alt="Zestaw GoodStim VNS One w pudełku: urządzenie i akcesoria"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 600px"
+                  className="object-cover"
+                />
               </div>
-              <div className="p-8 bg-surface-container-low border border-outline-variant/20 rounded-[32px] flex flex-col justify-between">
-                <div className="space-y-4">
-                  <Icon name="charging_station" className="text-secondary text-4xl" />
-                  <h3 className="font-montserrat text-xl font-semibold">Stacja ładująca</h3>
-                </div>
-                <p className="text-on-surface-variant text-sm">Magnetyczne ładowanie USB-C dla wygody.</p>
-              </div>
-              <div className="p-8 bg-soft-mint rounded-[32px] flex flex-col justify-between">
-                <div className="space-y-4">
-                  <Icon name="water_drop" className="text-secondary text-4xl" />
-                  <h3 className="font-montserrat text-xl font-semibold">Żel przewodzący</h3>
-                </div>
-                <p className="text-on-surface-variant text-sm">Buteleczka na start — wystarczy na pierwsze sesje.</p>
-              </div>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                {[
+                  { icon: "settings_input_antenna", title: "GoodStim VNS One", desc: "Urządzenie z 4 trybami i regulowaną intensywnością. Sesja trwa 4 minuty." },
+                  { icon: "settings_remote", title: "Pilot", desc: "Zmiana trybu i intensywności bez sięgania do karku." },
+                  { icon: "charging_station", title: "Stacja ładująca", desc: "Ładowanie przez USB, pełna bateria w ok. godzinę." },
+                  { icon: "water_drop", title: "Żel przewodzący", desc: "Buteleczka na start — wystarczy na pierwsze sesje." },
+                ].map((item, i) => (
+                  <li key={item.title} className={`p-6 rounded-[24px] ${i === 0 ? "bg-tech-blue text-white" : "bg-surface-container-low border border-outline-variant/20"}`}>
+                    <Icon name={item.icon} className={`text-3xl ${i === 0 ? "text-vibrant-teal" : "text-secondary"}`} />
+                    <h3 className="font-montserrat text-lg font-semibold mt-3 mb-1">{item.title}</h3>
+                    <p className={`text-sm ${i === 0 ? "text-white/70" : "text-on-surface-variant"}`}>{item.desc}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
-          {/* HRV CHART */}
+          {/* EFEKTY (opisy użytkowników) */}
           <section className="mt-40 bg-white rounded-[40px] p-12 border border-outline-variant/20 shadow-xl overflow-hidden">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div className="space-y-8">
@@ -307,32 +304,14 @@ export default function ShopClient() {
                   Opisy oparte na doświadczeniach użytkowników. GoodStim nie jest wyrobem medycznym i nie zastępuje porady lekarskiej.
                 </p>
               </div>
-              {/* Chart */}
-              <div className="relative bg-surface-container rounded-3xl p-8 aspect-[4/3] flex flex-col justify-end">
-                <div className="absolute inset-8">
-                  <div className="w-full h-full border-l-2 border-b-2 border-outline-variant/40 flex items-end justify-between relative">
-                    {[
-                      { h: "30%", label: "Kontrola", color: "bg-outline-variant/30" },
-                      { h: "65%", label: "Tydz. 2", color: "bg-vibrant-teal/40" },
-                      { h: "85%", label: "Tydz. 4", color: "bg-vibrant-teal/70" },
-                      { h: "95%", label: "Cel", color: "bg-vibrant-teal" },
-                    ].map((bar) => (
-                      <div key={bar.label} className={`w-1/4 ${bar.color} rounded-t-lg relative group`} style={{ height: bar.h }}>
-                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 bg-tech-blue text-white text-[10px] px-2 py-1 rounded whitespace-nowrap transition-opacity">
-                          {bar.label}
-                        </div>
-                      </div>
-                    ))}
-                    <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
-                      <path d="M0 250 Q 80 180, 160 120 T 320 40" fill="none" stroke="#00D57A" strokeDasharray="1000" strokeDashoffset="1000" strokeWidth="3">
-                        <animate attributeName="stroke-dashoffset" dur="2s" fill="freeze" from="1000" to="0" />
-                      </path>
-                    </svg>
-                  </div>
-                </div>
-                <div className="relative flex justify-between mt-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">
-                  <span>Start</span><span>Tydzień 2</span><span>Tydzień 4</span><span>Cel</span>
-                </div>
+              <div className="relative aspect-[4/5] lg:aspect-[4/3] rounded-3xl overflow-hidden">
+                <Image
+                  src="/lifestyle/wieczor.webp"
+                  alt="Wieczorna sesja z GoodStim VNS One przy czytaniu książki"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 560px"
+                  className="object-cover object-[50%_30%]"
+                />
               </div>
             </div>
           </section>

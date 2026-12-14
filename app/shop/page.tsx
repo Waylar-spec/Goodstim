@@ -8,7 +8,7 @@ const PRICE_PLN = MAIN_PRODUCT.price;
 
 export const metadata: Metadata = {
   title: `Kup GoodStim VNS One — Stymulator Nerwu Błędnego · ${PRICE_PLN} PLN`,
-  description: `GoodStim VNS One to profesjonalny stymulator nerwu błędnego z 50 poziomami intensywności. iOS i Android. Wysyłka ${formatPrice(SHIPPING_FEE)}, 14 dni gwarancji zwrotu. Sprawdź cenę.`,
+  description: `GoodStim VNS One to stymulator nerwu błędnego zakładany na kark. 4 tryby, 4-minutowe sesje, pilot w zestawie. Wysyłka ${formatPrice(SHIPPING_FEE)}, 14 dni gwarancji zwrotu. Sprawdź cenę.`,
   keywords: [
     "stymulator nerwu błędnego cena",
     "kup urządzenie VNS",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "GoodStim VNS One — Stymulator Nerwu Błędnego",
-    description: `Profesjonalny stymulator nerwu błędnego. 50 poziomów intensywności, iOS/Android, bateria 24h. Od ${PRICE_PLN} PLN.`,
+    description: `Stymulator nerwu błędnego zakładany na kark. 4 tryby, 4-minutowe sesje, pilot w zestawie. Od ${PRICE_PLN} PLN.`,
     type: "website",
     locale: "pl_PL",
     siteName: "GoodStim",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "GoodStim VNS One — Stymulator Nerwu Błędnego",
-    description: `Profesjonalny stymulator nerwu błędnego. 50 poziomów, iOS/Android. Od ${PRICE_PLN} PLN.`,
+    description: `Stymulator nerwu błędnego. 4 tryby, pilot w zestawie. Od ${PRICE_PLN} PLN.`,
   },
 };
 
@@ -35,7 +35,7 @@ const productJsonLd = {
   "@type": "Product",
   name: "GoodStim VNS One — Stymulator Nerwu Błędnego",
   description:
-    "Profesjonalny stymulator nerwu błędnego (tVNS) do użytku domowego. 50 poziomów stymulacji 1–50 mA, kompatybilny z iOS i Android, bateria 24h, materiał hipoalergiczny klasy medycznej.",
+    "Profesjonalny stymulator nerwu błędnego (tVNS) do użytku domowego. 4 tryby, regulowana intensywność, 4-minutowe sesje, pilot w zestawie, materiał hipoalergiczny.",
   image: "https://goodstim.pl/produkt-referencje/01-boczny-kat.webp",
   brand: { "@type": "Brand", name: "GoodStim" },
   sku: "GS-VNS-ONE-001",
