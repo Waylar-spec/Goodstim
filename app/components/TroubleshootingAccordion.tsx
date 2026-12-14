@@ -9,11 +9,11 @@ const ITEMS = [
   },
   {
     q: "Nie czuję impulsów albo są bardzo słabe",
-    a: "Najczęstsza przyczyna to za mało żelu lub niedokładny kontakt elektrod ze skórą — dołóż żelu i popraw ułożenie urządzenia na szyi. Intensywność zwiększaj stopniowo pilotem lub w aplikacji, zaczynając od najniższego poziomu.",
+    a: "Najczęstsza przyczyna to za mało żelu lub niedokładny kontakt elektrod ze skórą — dołóż żelu i popraw ułożenie urządzenia na szyi. Intensywność zwiększaj stopniowo pilotem, zaczynając od najniższego poziomu.",
   },
   {
-    q: "Aplikacja nie łączy się z urządzeniem przez Bluetooth",
-    a: "Upewnij się, że Bluetooth w telefonie jest włączony, a GoodStim naładowany i włączony. Jeśli parowanie się nie udaje, wyłącz i włącz urządzenie ponownie, a następnie sparuj je od nowa w ustawieniach aplikacji.",
+    q: "Pilot nie zmienia trybu",
+    a: "Upewnij się, że GoodStim jest naładowany i włączony, i używaj pilota z niewielkiej odległości. Tryb zawsze zmienisz też przyciskiem M na samym urządzeniu.",
   },
   {
     q: "Skończył się żel przewodzący",

@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Icon from "./Icon";
 
 const MODES = [
   {
     icon: "spa",
     name: "Relaksacja",
+    image: "/lifestyle/relaksacja.webp",
     tagline: "Po intensywnym dniu",
     desc: "Wspiera szybkie przejście w stan spokoju. Użytkownicy zgłaszają redukcję napięcia mięśniowego i uczucie wyciszenia już w trakcie sesji.",
     bg: "bg-soft-mint",
@@ -18,6 +20,7 @@ const MODES = [
   {
     icon: "bedtime",
     name: "Sen",
+    image: "/lifestyle/sen.webp",
     tagline: "Przed snem",
     desc: "Może pomóc w zasypianiu i poprawie ciągłości snu. Szczególnie polecany osobom z trudnościami w wyciszeniu myśli wieczorami.",
     bg: "bg-tech-blue",
@@ -32,6 +35,7 @@ const MODES = [
   {
     icon: "psychology",
     name: "Skupienie",
+    image: "/lifestyle/skupienie.webp",
     tagline: "Przed ważnym projektem",
     desc: "Wspiera stan skupienia i klarowności umysłu bez efektu pobudzenia. Użytkownicy zgłaszają poprawę koncentracji po regularnym stosowaniu.",
     bg: "bg-surface-container-low",
@@ -46,6 +50,7 @@ const MODES = [
   {
     icon: "fitness_center",
     name: "Regeneracja",
+    image: "/lifestyle/regeneracja.webp",
     tagline: "Po treningu",
     desc: "Stosowany po wysiłku fizycznym wspiera procesy regeneracyjne. Szczególnie ceniony przez sportowców i osoby aktywne fizycznie.",
     bg: "bg-primary",
@@ -59,7 +64,7 @@ const MODES = [
   },
 ] as const;
 
-export default function ModesSection() {
+export default function ModesSection({ photos = false }: { photos?: boolean }) {
   return (
     <section className="py-32 bg-surface">
       <div className="max-w-[1280px] mx-auto px-6 md:px-16">
@@ -71,8 +76,8 @@ export default function ModesSection() {
             Jeden program na każdą potrzebę
           </h2>
           <p className="text-lg text-on-surface-variant max-w-2xl mx-auto">
-            Aplikacja mobilna pozwala przełączać tryby jednym dotknięciem —
-            pełna kontrola z telefonu.
+            Tryb zmieniasz przyciskiem M na urządzeniu albo pilotem z zestawu —
+            bez telefonu i bez parowania.
           </p>
         </div>
 
@@ -80,8 +85,20 @@ export default function ModesSection() {
           {MODES.map((mode) => (
             <div
               key={mode.name}
-              className={`${mode.bg} rounded-[24px] p-8 flex flex-col gap-5 transition-transform hover:-translate-y-1`}
+              className={`${mode.bg} rounded-[24px] ${photos ? "overflow-hidden" : "p-8"} flex flex-col gap-5 transition-transform hover:-translate-y-1`}
             >
+              {photos && (
+                <div className="relative aspect-[4/5] -mb-1">
+                  <Image
+                    src={mode.image}
+                    alt={`GoodStim noszony na szyi — tryb ${mode.name}: ${mode.tagline.toLowerCase()}`}
+                    fill
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 300px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <div className={`${photos ? "px-7 pb-7" : ""} flex flex-col gap-5 flex-1`}>
               <div
                 className={`w-12 h-12 rounded-2xl ${mode.iconBg} flex items-center justify-center`}
               >
@@ -107,6 +124,7 @@ export default function ModesSection() {
               >
                 <Icon name="timer" className="text-[16px]" />
                 Sesja 4 min
+              </div>
               </div>
             </div>
           ))}

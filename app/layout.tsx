@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | GoodStim",
   },
   description:
-    "GoodStim to zaawansowany stymulator nerwu błędnego, który przywraca równowagę układowi nerwowemu w zaledwie 15 minut dziennie.",
+    "GoodStim to zaawansowany stymulator nerwu błędnego, który pomaga przywrócić równowagę układowi nerwowemu w 4-minutowych sesjach.",
   metadataBase: new URL("https://goodstim.pl"),
   openGraph: {
     siteName: "GoodStim",

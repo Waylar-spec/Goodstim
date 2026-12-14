@@ -7,7 +7,7 @@ const PRICE_PLN = PRODUCTS.find((p) => p.id === "vns-one")!.price;
 
 export const metadata: Metadata = {
   title: "Stymulator Nerwu Błędnego GoodStim — Opinie i Efekty | tVNS",
-  description: `GoodStim — stymulator nerwu błędnego (tVNS) do użytku domowego. Opinie użytkowników: 5,0/5. Mniej stresu, lepszy sen i wyższe HRV w 15 minut dziennie. Cena ${PRICE_PLN} zł.`,
+  description: `GoodStim — stymulator nerwu błędnego (tVNS) do użytku domowego. Opinie użytkowników: 5,0/5. 4-minutowe sesje, 4 tryby, pilot w zestawie. Cena ${PRICE_PLN} zł.`,
   alternates: {
     canonical: "https://goodstim.pl",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Stymulator Nerwu Błędnego GoodStim — Opinie i Efekty",
     description:
-      "Zaawansowany stymulator nerwu błędnego do użytku domowego. Ocena 5,0/5 od użytkowników. Mniej stresu, lepszy sen w 15 minut dziennie.",
+      "Zaawansowany stymulator nerwu błędnego do użytku domowego. Ocena 5,0/5 od użytkowników. 4-minutowe sesje, 4 tryby, pilot w zestawie.",
     type: "website",
     locale: "pl_PL",
     siteName: "GoodStim",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Stymulator Nerwu Błędnego GoodStim — Opinie i Efekty",
     description:
-      "Zaawansowany stymulator nerwu błędnego do użytku domowego. Ocena 5,0/5 od użytkowników. Mniej stresu, lepszy sen w 15 minut.",
+      "Zaawansowany stymulator nerwu błędnego do użytku domowego. Ocena 5,0/5 od użytkowników. 4-minutowe sesje, 4 tryby, pilot w zestawie.",
   },
 };
 
@@ -49,9 +49,9 @@ const productJsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "GoodStim VNS One — Stymulator Nerwu Błędnego",
-  image: "https://goodstim.pl/product.png",
+  image: "https://goodstim.pl/produkt-referencje/01-boczny-kat.webp",
   description:
-    "Zaawansowany stymulator nerwu błędnego (tVNS) do codziennego użytku domowego. 4 tryby pracy, regulowana intensywność, aplikacja iOS/Android. Wspiera redukcję stresu, lepszy sen i wyższe HRV.",
+    "Zaawansowany stymulator nerwu błędnego (tVNS) do codziennego użytku domowego. 4 tryby pracy, regulowana intensywność, pilot w zestawie, 4-minutowe sesje. Wspiera redukcję stresu, lepszy sen i wyższe HRV.",
   brand: { "@type": "Brand", name: "GoodStim" },
   sku: "GS-VNS-ONE-001",
   offers: {

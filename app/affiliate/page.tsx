@@ -13,11 +13,15 @@ const PRICE_PLN = PRODUCTS.find((p) => p.id === "vns-one")!.price;
 const MIN_COMMISSION = Math.round(PRICE_PLN * TIERS[0].rate);
 const MAX_COMMISSION = Math.round(PRICE_PLN * TIERS[TIERS.length - 1].rate * 100) / 100;
 
-const HERO_IMG = "/polecenia/1.png";
-const QUESTIONS_IMG = "/polecenia/2.png";
-const GRID_IMG = "/polecenia/3.png";
-const PHONE_IMG_1 = "/polecenia/4.png";
-const PHONE_IMG_2 = "/polecenia/5.png";
+const HERO_IMG = "/lifestyle/partner-tworczyni.webp";
+const QUESTIONS_IMG = "/lifestyle/produkt-bez-tla.webp";
+const GRID_IMGS = [
+  "/lifestyle/relaksacja.webp",
+  "/lifestyle/skupienie.webp",
+  "/lifestyle/regeneracja.webp",
+  "/lifestyle/sen.webp",
+];
+const PHONE_IMG = "/lifestyle/partner-nagrywanie.webp";
 
 const VALUE_PROPS = [
   {
@@ -90,11 +94,11 @@ export default function AffiliatePage() {
             <div className="relative h-[420px] sm:h-[520px] lg:h-[720px] w-full order-1 lg:order-1">
               <Image
                 src={HERO_IMG}
-                alt="Mężczyzna relaksujący się z GoodStim VNS One na szyi"
+                alt="Twórczyni nagrywa film o GoodStim VNS One, który ma założony na kark"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
-                className="object-cover"
+                className="object-cover object-[50%_30%]"
               />
             </div>
             <div className="px-6 md:px-16 py-16 lg:py-0 space-y-8 order-2 lg:order-2">
@@ -135,14 +139,18 @@ export default function AffiliatePage() {
                 <Icon name="arrow_forward" className="text-[18px]" />
               </a>
             </div>
-            <div className="relative h-[380px] md:h-[480px] rounded-[24px] overflow-hidden">
-              <Image
-                src={GRID_IMG}
-                alt="Osoby korzystające z GoodStim VNS One"
-                fill
-                sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-cover"
-              />
+            <div className="grid grid-cols-2 gap-3 h-[380px] md:h-[480px]">
+              {GRID_IMGS.map((src) => (
+                <div key={src} className="relative rounded-[20px] overflow-hidden">
+                  <Image
+                    src={src}
+                    alt="Osoba z urządzeniem GoodStim VNS One na szyi"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 300px"
+                    className="object-cover object-[50%_35%]"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -228,25 +236,14 @@ export default function AffiliatePage() {
                 ))}
               </div>
             </div>
-            <div className="relative h-[480px] hidden lg:block">
-              <div className="absolute left-[6%] top-[4%] w-[52%] rotate-[-8deg] drop-shadow-2xl">
+            <div className="relative hidden lg:block">
+              <div className="relative aspect-[3/4] w-full max-w-[420px] mx-auto rounded-[28px] overflow-hidden shadow-2xl">
                 <Image
-                  src={PHONE_IMG_1}
-                  alt="Aplikacja społecznościowa z postem o GoodStim"
-                  width={1688}
-                  height={2374}
-                  sizes="360px"
-                  className="w-full h-auto"
-                />
-              </div>
-              <div className="absolute right-0 bottom-0 w-[40%] rotate-[6deg] drop-shadow-2xl z-10">
-                <Image
-                  src={PHONE_IMG_2}
-                  alt="Profil GoodStim w aplikacji społecznościowej"
-                  width={1692}
-                  height={1288}
-                  sizes="280px"
-                  className="w-full h-auto"
+                  src={PHONE_IMG}
+                  alt="Nagrywanie filmu z GoodStim VNS One telefonem"
+                  fill
+                  sizes="420px"
+                  className="object-cover"
                 />
               </div>
             </div>
@@ -260,7 +257,7 @@ export default function AffiliatePage() {
               <div className="relative h-[220px] md:h-[420px] order-2 md:order-1 md:-my-24">
                 <Image
                   src={QUESTIONS_IMG}
-                  alt="GoodStim VNS One — detal urządzenia"
+                  alt="GoodStim VNS One — urządzenie z przyciskami M i zasilania"
                   fill
                   sizes="(max-width: 768px) 100vw, 500px"
                   className="object-contain"

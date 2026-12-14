@@ -52,14 +52,14 @@ export const REVIEWS: Review[] = [
   {
     name: "Magdalena T.",
     location: "Szczecin",
-    text: "Bardzo dobry sprzęt, jedyny minus to że aplikacja czasem gubi połączenie Bluetooth. Poza tym pełna satysfakcja.",
+    text: "Bardzo dobry sprzęt, jedyny minus to że na początku trzeba się przyzwyczaić do mrowienia. Poza tym pełna satysfakcja.",
     date: "Czerwiec 2025",
     rating: 4,
   },
   {
     name: "Adam Sz.",
     location: "Bydgoszcz",
-    text: "Zabieram etui z GoodStim w każdą podróż służbową. 15 minut w hotelowym pokoju i wieczorne spotkania są dużo mniej stresujące.",
+    text: "Zabieram etui z GoodStim w każdą podróż służbową. Krótka sesja w hotelowym pokoju i wieczorne spotkania są dużo mniej stresujące.",
     date: "Lipiec 2025",
     rating: 5,
   },
@@ -73,7 +73,7 @@ export const REVIEWS: Review[] = [
   {
     name: "Krzysztof D.",
     location: "Białystok",
-    text: "Aplikacja prosta w obsłudze, urządzenie wygodne na szyi nawet po godzinie noszenia. Bateria wytrzymuje spokojnie tydzień.",
+    text: "Pilot prosty w obsłudze, urządzenie wygodne na szyi nawet po godzinie noszenia. Bateria wytrzymuje spokojnie tydzień.",
     date: "Wrzesień 2025",
     rating: 5,
   },

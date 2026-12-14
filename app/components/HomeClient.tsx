@@ -5,6 +5,8 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import Icon from "./Icon";
 import ModesSection from "./ModesSection";
+import ProductScroll from "./ProductScroll";
+import { PRODUCTS, DEVICE_ID, formatPrice } from "../lib/products";
 import BeforeAfterSection from "./BeforeAfterSection";
 import CertsSection from "./CertsSection";
 import FaqSection from "./FaqSection";
@@ -21,12 +23,13 @@ const BENEFITS = [
 
 const STEPS = [
   { num: "1", title: "Załóż urządzenie", desc: "Ergonomiczny kształt idealnie dopasowuje się do szyi, zapewniając bezpośredni kontakt z nerwem błędnym." },
-  { num: "2", title: "Ustaw intensywność", desc: "Użyj aplikacji mobilnej, aby wybrać program dostosowany do Twoich potrzeb: od głębokiego snu po skupienie." },
+  { num: "2", title: "Ustaw intensywność", desc: "Pilotem albo przyciskiem M wybierz tryb i dobierz intensywność — od relaksu i snu po skupienie." },
   { num: "3", title: "Zrelaksuj się", desc: "Poczuj delikatne impulsy, które synchronizują Twój oddech i rytm serca w czasie rzeczywistym." },
 ];
 
-const HERO_IMG = "/product.png";
-const LIFESTYLE_IMG = "/images/2.avif";
+const HERO_IMG = "/lifestyle/hero-sofa-pion.webp";
+const LIFESTYLE_IMG = "/produkt-referencje/02-detal-elektrody.webp";
+const DEVICE_PRICE = PRODUCTS.find((p) => p.id === DEVICE_ID)!.price;
 
 export default function HomeClient() {
   const [email, setEmail] = useState("");
@@ -54,45 +57,49 @@ export default function HomeClient() {
 
       <main className="pt-20">
         {/* HERO */}
-        <section className="relative min-h-[921px] flex items-center overflow-hidden py-20 lg:py-0">
-          <div className="max-w-[1280px] mx-auto px-6 md:px-16 grid lg:grid-cols-2 gap-16 items-center w-full relative z-10">
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-soft-mint rounded-full text-secondary text-sm font-semibold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-vibrant-teal pulse-teal flex-shrink-0" />
-                Stymulator Nerwu Błędnego · Technologia VNS
+        <section className="relative overflow-hidden bg-[#F3EEE6]">
+          <div className="max-w-[1280px] mx-auto px-6 md:px-16 grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-16 items-center py-10 lg:py-20">
+            <div className="space-y-6 lg:space-y-8">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/70 rounded-full text-secondary text-sm font-semibold">
+                <span className="w-2 h-2 rounded-full bg-vibrant-teal flex-shrink-0" />
+                Stymulator nerwu błędnego (tVNS)
               </div>
-              <h1 className="font-montserrat text-[clamp(34px,5vw,48px)] leading-[1.14] font-bold tracking-[-0.02em] text-primary max-w-xl">
-                Stymulator nerwu błędnego, który przywraca Twój spokój
+              <h1 className="font-montserrat text-[clamp(32px,5vw,52px)] leading-[1.08] font-bold tracking-[-0.02em] text-primary max-w-xl">
+                Spokój, który zakładasz na kark
               </h1>
               <p className="text-lg leading-7 text-on-surface-variant max-w-lg">
-                GoodStim to zaawansowany stymulator nerwu błędnego (tVNS), który przywraca równowagę układowi nerwowemu w zaledwie 15 minut dziennie — mniej stresu, lepszy sen, wyższe HRV.
+                GoodStim delikatnie stymuluje nerw błędny przez skórę szyi. 4-minutowa sesja, dwa przyciski, cztery tryby: relaks, sen, skupienie i regeneracja.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <a href="/shop" className="px-8 py-4 bg-tech-blue text-white text-sm font-semibold tracking-wide rounded-lg hover:scale-[1.02] transition-all text-center btn-press">
-                  Rozpocznij terapię
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+                <a href="/shop" className="px-8 py-4 bg-tech-blue text-white text-base font-semibold rounded-lg hover:scale-[1.02] transition-all text-center whitespace-nowrap btn-press">
+                  Kup teraz · {formatPrice(DEVICE_PRICE)}
                 </a>
-                <a href="/the-science" className="px-8 py-4 border-2 border-tech-blue text-tech-blue text-sm font-semibold tracking-wide rounded-lg hover:bg-surface-container-low transition-all flex items-center justify-center gap-2">
-                  <Icon name="play_circle" className="text-[20px]" />
-                  Zobacz jak to działa
+                <a href="/jak-uzywac" className="px-6 py-4 text-tech-blue text-sm font-semibold rounded-lg hover:bg-white/60 transition-all flex items-center justify-center gap-2">
+                  Zobacz, jak używać
+                  <Icon name="arrow_forward" className="text-[18px]" />
                 </a>
               </div>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-on-surface-variant">
+                <li className="flex items-center gap-1.5"><Icon name="verified" className="text-[18px] text-secondary" />Certyfikat CE</li>
+                <li className="flex items-center gap-1.5"><Icon name="timer" className="text-[18px] text-secondary" />Sesja 4 minuty</li>
+              </ul>
             </div>
-            <div className="relative group">
-              <div className="absolute inset-0 bg-vibrant-teal/5 blur-[120px] rounded-full pointer-events-none" />
-              <div className="relative bg-white p-8 rounded-[40px] shadow-2xl border border-soft-mint transition-transform duration-700 group-hover:scale-105">
+            <div className="relative">
+              <div className="relative aspect-[5/4] lg:aspect-[4/5] max-h-[78vh] mx-auto w-full max-w-[560px] rounded-[32px] overflow-hidden shadow-[0_30px_80px_-30px_rgba(37,37,55,0.35)]">
                 <Image
                   src={HERO_IMG}
-                  alt="Stymulator nerwu błędnego GoodStim VNS One"
-                  width={1024}
-                  height={1024}
-                  sizes="(max-width: 1024px) 90vw, 500px"
+                  alt="Mężczyzna na kanapie z urządzeniem GoodStim VNS One założonym na kark"
+                  fill
+                  sizes="(max-width: 1024px) 92vw, 560px"
                   priority
-                  className="w-full h-auto object-cover rounded-3xl"
+                  className="object-cover object-[50%_65%] lg:object-center"
                 />
               </div>
             </div>
           </div>
         </section>
+
+        <ProductScroll />
 
         {/* BENEFITS */}
         <section className="py-32 bg-surface-container-lowest">
@@ -119,7 +126,7 @@ export default function HomeClient() {
           </div>
         </section>
 
-        <ModesSection />
+        <ModesSection photos />
         <BeforeAfterSection />
 
         {/* HOW IT WORKS */}
@@ -130,22 +137,11 @@ export default function HomeClient() {
                 <div className="relative h-[600px] w-full bg-surface-container rounded-[40px] overflow-hidden">
                   <Image
                     src={LIFESTYLE_IMG}
-                    alt="Osoba używająca stymulatora nerwu błędnego GoodStim"
+                    alt="Zbliżenie na stalowe elektrody urządzenia GoodStim"
                     fill
                     sizes="(max-width: 1024px) 90vw, 600px"
                     className="object-cover"
                   />
-                  <div className="absolute bottom-8 left-8 right-8 bg-white/40 backdrop-blur-md p-6 rounded-2xl border border-white/20">
-                    <div className="flex items-center gap-4">
-                      <div className="h-12 w-12 bg-vibrant-teal rounded-full flex items-center justify-center flex-shrink-0">
-                        <Icon name="bolt" className="text-white" />
-                      </div>
-                      <div>
-                        <div className="text-primary font-bold">Tryb Deep Relax</div>
-                        <div className="text-primary/60 text-sm">Aktywny · 85% intensywności</div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
               <div className="order-1 lg:order-2 space-y-12">

@@ -36,7 +36,7 @@ const productJsonLd = {
   name: "GoodStim VNS One — Stymulator Nerwu Błędnego",
   description:
     "Profesjonalny stymulator nerwu błędnego (tVNS) do użytku domowego. 50 poziomów stymulacji 1–50 mA, kompatybilny z iOS i Android, bateria 24h, materiał hipoalergiczny klasy medycznej.",
-  image: "https://goodstim.pl/product.png",
+  image: "https://goodstim.pl/produkt-referencje/01-boczny-kat.webp",
   brand: { "@type": "Brand", name: "GoodStim" },
   sku: "GS-VNS-ONE-001",
   category: "Urządzenia wellness / stymulacja nerwu błędnego",

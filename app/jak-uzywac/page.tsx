@@ -43,7 +43,7 @@ const STEPS = [
     n: "3",
     icon: "tune",
     title: "Wybierz tryb",
-    desc: "Pilotem w zestawie albo w aplikacji wybierz program dopasowany do potrzeby: Relaksację, Sen, Skupienie lub Regenerację.",
+    desc: "Pilotem z zestawu wybierz program dopasowany do potrzeby: Relaksację, Sen, Skupienie lub Regenerację.",
   },
   {
     n: "4",
@@ -55,7 +55,7 @@ const STEPS = [
 
 const BOX_CONTENTS = [
   { icon: "settings_input_antenna", label: "GoodStim VNS One", desc: "Główny moduł stymulatora" },
-  { icon: "settings_remote", label: "Pilot", desc: "Szybka zmiana trybów bez telefonu" },
+  { icon: "settings_remote", label: "Pilot", desc: "Zmiana trybu i intensywności jednym kliknięciem" },
   { icon: "charging_station", label: "Stacja ładująca", desc: "Magnetyczne ładowanie USB-C" },
   { icon: "water_drop", label: "Żel przewodzący", desc: "Buteleczka na start" },
 ] as const;

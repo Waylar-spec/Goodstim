@@ -42,8 +42,8 @@ const articleJsonLd = {
   keywords: "stymulator nerwu błędnego, tVNS, VNS, HRV, stymulacja nerwu błędnego",
 };
 
-const ANATOMY_IMG = "/polecenia/1.png";
-const SLEEP_IMG = "/polecenia/Gemini_Generated_Image_wfd2piwfd2piwfd2.png";
+const ANATOMY_IMG = "/lifestyle/hero-sofa-pion.webp";
+const SLEEP_IMG = "/lifestyle/sen.webp";
 
 const ANATOMY_LEFT = [
   { icon: "psychology", label: "Mózg", title: "Kontrola Stanu", desc: "Przekazuje sygnały do jądra pasma samotnego, modulując reakcje stresowe i nastrój." },
@@ -116,7 +116,7 @@ export default function SciencePage() {
               {/* Center image */}
               <div className="relative h-[500px] flex justify-center items-center">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-soft-mint/20 to-transparent rounded-full blur-3xl" />
-                <Image src={ANATOMY_IMG} alt="Vagus nerve anatomy" fill sizes="(max-width: 1024px) 90vw, 400px" className="z-10 object-contain" />
+                <div className="relative z-10 w-full max-w-[400px] h-full rounded-[32px] overflow-hidden shadow-xl"><Image src={ANATOMY_IMG} alt="GoodStim VNS One założony na kark — elektrody przy szyi" fill sizes="(max-width: 1024px) 90vw, 400px" className="object-cover" /></div>
               </div>
               {/* Right cards */}
               <div className="space-y-6">
@@ -254,7 +254,7 @@ export default function SciencePage() {
                 </p>
               </div>
               <div className="relative w-full md:w-48 h-48 rounded-[24px] overflow-hidden flex-shrink-0">
-                <Image src={SLEEP_IMG} alt="Deep sleep study" fill sizes="192px" className="object-cover" />
+                <Image src={SLEEP_IMG} alt="Wieczorna sesja GoodStim przed snem" fill sizes="192px" className="object-cover" />
               </div>
             </div>
           </div>

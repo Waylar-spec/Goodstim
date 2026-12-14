@@ -15,12 +15,13 @@ import { REVIEWS, computeAggregate, initials } from "../lib/reviews";
 
 const MAIN_PRODUCT = PRODUCTS.find((p) => p.id === "vns-one")!;
 
-const IMGS = {
-  main: "/product.png",
-  t1: "/product2.png",
-  t2: "/product3.png",
-  t3: "/product.png",
-};
+// Prawdziwe zdjęcia urządzenia + jedno ujęcie na szyi.
+const GALLERY = [
+  { src: "/produkt-referencje/01-boczny-kat.webp", alt: "GoodStim VNS One z boku — przyciski M i zasilania" },
+  { src: "/lifestyle/hero-sofa-pion.webp", alt: "GoodStim VNS One założony na kark" },
+  { src: "/produkt-referencje/03-otwarta-przod.webp", alt: "GoodStim VNS One od przodu — cztery stalowe elektrody" },
+  { src: "/produkt-referencje/02-detal-elektrody.webp", alt: "Zbliżenie na elektrody GoodStim VNS One" },
+];
 
 // TYMCZASOWE — włączyć z powrotem (SHIPPING_DELAY_NOTICE = true) i ustawić tekst,
 // gdyby wysyłki znów się wydłużyły (np. duża liczba zamówień).
@@ -59,7 +60,6 @@ function Stars({ rating }: { rating: number }) {
 
 export default function ShopClient() {
   const [activeThumb, setActiveThumb] = useState(0);
-  const thumbs = [IMGS.main, IMGS.t1, IMGS.t2, IMGS.t3];
   const { addToCart, openCart } = useCart();
   const accessories = getAccessories();
   const buyBtnRef = useRef<HTMLButtonElement>(null);
@@ -138,46 +138,26 @@ export default function ShopClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
             {/* Gallery */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="aspect-square bg-surface-container-low rounded-[24px] overflow-hidden border border-soft-mint relative group">
+              <div className="aspect-[5/4] sm:aspect-square bg-[#F3EEE6] rounded-[24px] overflow-hidden border border-soft-mint relative group">
                 <Image
-                  src={thumbs[activeThumb]}
-                  alt="Stymulator nerwu błędnego GoodStim VNS One — widok główny"
+                  src={GALLERY[activeThumb].src}
+                  alt={GALLERY[activeThumb].alt}
                   fill
                   sizes="(max-width: 1024px) 90vw, 700px"
                   priority
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute bottom-6 left-6 px-4 py-2 bg-white/40 backdrop-blur-md border border-white/20 rounded-full flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-vibrant-teal pulse-active" />
-                  <span className="text-xs font-semibold text-tech-blue">Aktywne połączenie</span>
-                </div>
               </div>
               <div className="grid grid-cols-4 gap-4">
-                {thumbs.map((src, i) => (
-                  i < 3 ? (
-                    <button
-                      key={i}
-                      onClick={() => setActiveThumb(i)}
-                      className={`relative aspect-square rounded-xl overflow-hidden transition-all ${activeThumb === i ? "border-2 border-secondary" : "border border-outline-variant/30 hover:border-secondary"}`}
-                    >
-                      <Image
-                        src={src}
-                        alt={`GoodStim stymulator nerwu błędnego — widok ${i + 1}`}
-                        fill
-                        sizes="120px"
-                        className="object-cover"
-                      />
-                    </button>
-                  ) : (
-                    <button
-                      key={i}
-                      onClick={() => setActiveThumb(i)}
-                      className={`aspect-square rounded-xl overflow-hidden flex items-center justify-center bg-surface-container transition-all ${activeThumb === i ? "border-2 border-secondary" : "border border-outline-variant/30 hover:border-secondary"}`}
-                      aria-label="Odtwórz wideo produktowe"
-                    >
-                      <Icon name="play_circle" className="text-on-surface-variant" />
-                    </button>
-                  )
+                {GALLERY.map((img, i) => (
+                  <button
+                    key={img.src}
+                    onClick={() => setActiveThumb(i)}
+                    aria-label={`Pokaż zdjęcie: ${img.alt}`}
+                    className={`relative aspect-square rounded-xl overflow-hidden bg-[#F3EEE6] transition-all ${activeThumb === i ? "border-2 border-secondary" : "border border-outline-variant/30 hover:border-secondary"}`}
+                  >
+                    <Image src={img.src} alt="" fill sizes="120px" className="object-cover" />
+                  </button>
                 ))}
               </div>
             </div>
@@ -223,7 +203,7 @@ export default function ShopClient() {
                 <div className="pt-6 border-t border-outline-variant/20 grid grid-cols-2 gap-4">
                   {[
                     { icon: "battery_charging_full", label: "Bateria 500 mAh" },
-                    { icon: "smartphone", label: "Sterowanie z aplikacji" },
+                    { icon: "settings_remote", label: "Pilot w zestawie" },
                     { icon: "verified", label: "2 lata rękojmi" },
                     { icon: "workspace_premium", label: "Certyfikat CE / FCC" },
                   ].map((f) => (

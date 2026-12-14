@@ -55,12 +55,12 @@ ${DISCLAIMER}
   {
     slug: "tvns-a-redukcja-stresu",
     title: "Redukcja stresu dzięki stymulacji nerwu błędnego",
-    excerpt: "Stres towarzyszy nam codziennie. Sprawdź, jak przezskórna stymulacja nerwu błędnego pomaga wielu osobom odzyskać spokój w 15 minut dziennie.",
+    excerpt: "Stres towarzyszy nam codziennie. Sprawdź, jak przezskórna stymulacja nerwu błędnego pomaga wielu osobom odzyskać spokój w krótkich, 4-minutowych sesjach.",
     category: "Stres",
     readMin: 5,
     date: "2026-06-05",
     cover: "🌿",
-    metaDescription: "Jak tVNS wspiera redukcję stresu? Poznaj mechanizm stymulacji nerwu błędnego i dlaczego 15 minut dziennie może pomóc Ci się wyciszyć.",
+    metaDescription: "Jak tVNS wspiera redukcję stresu? Poznaj mechanizm stymulacji nerwu błędnego i dlaczego krótka, 4-minutowa sesja może pomóc Ci się wyciszyć.",
     keywords: ["redukcja stresu", "tVNS stres", "stymulacja nerwu błędnego stres", "jak się zrelaksować", "naturalne metody na stres"],
     content: `
 <p>Przewlekły stres to jeden z największych wyzwań współczesnego życia. Napięte mięśnie, gonitwa myśli, problemy z zaśnięciem — to sygnały, że Twój układ nerwowy zbyt długo pozostaje w trybie „walcz albo uciekaj".</p>
@@ -76,8 +76,8 @@ ${DISCLAIMER}
 <h2>Prosta rutyna antystresowa</h2>
 <ol>
   <li>Znajdź spokojne miejsce i wygodną pozycję.</li>
-  <li>Załóż elektrodę GoodStim na ucho.</li>
-  <li>Włącz wybrany tryb na 15 minut.</li>
+  <li>Załóż GoodStim na kark tak, by elektrody przylegały do szyi.</li>
+  <li>Włącz wybrany tryb — sesja trwa 4 minuty.</li>
   <li>Połącz sesję z powolnym oddechem — wdech na 4, wydech na 6.</li>
 </ol>
 
@@ -117,7 +117,7 @@ ${DISCLAIMER}
 <p>Szczery śmiech i bliskie relacje to niedoceniane „paliwo" dla dobrostanu.</p>
 
 <h2>7. Przezskórna stymulacja (tVNS)</h2>
-<p>To najbardziej ukierunkowana z metod. Urządzenie <strong>GoodStim</strong> dostarcza łagodne impulsy bezpośrednio do gałęzi nerwu błędnego w uchu — w wygodnych, 15-minutowych sesjach.</p>
+<p>To najbardziej ukierunkowana z metod. Urządzenie <strong>GoodStim</strong> dostarcza łagodne impulsy do nerwu błędnego przez skórę szyi — w wygodnych, 4-minutowych sesjach.</p>
 
 <p>Najlepsze efekty? Połącz tVNS z oddechem i wieczorną rutyną. Naturalne metody i technologia świetnie się uzupełniają.</p>
 ${DISCLAIMER}
@@ -142,7 +142,7 @@ ${DISCLAIMER}
 <h2>Wieczorna rutyna krok po kroku</h2>
 <ol>
   <li><strong>60 minut przed snem:</strong> przyciemnij światło, odłóż telefon.</li>
-  <li><strong>30 minut przed snem:</strong> 15-minutowa sesja GoodStim w trybie „Deep Relax".</li>
+  <li><strong>30 minut przed snem:</strong> 4-minutowa sesja GoodStim w trybie Sen.</li>
   <li><strong>Podczas sesji:</strong> oddychaj powoli, skup się na wydłużonym wydechu.</li>
   <li><strong>Po sesji:</strong> ciepła herbata ziołowa lub kilka stron książki.</li>
 </ol>
@@ -218,7 +218,7 @@ ${DISCLAIMER}
 <h2>Przykładowa rutyna regeneracyjna</h2>
 <ol>
   <li>Po treningu: rozciąganie i nawodnienie.</li>
-  <li>Wieczorem: 15-minutowa sesja GoodStim w trybie relaksacyjnym.</li>
+  <li>Wieczorem: 4-minutowa sesja GoodStim w trybie relaksacyjnym.</li>
   <li>Monitoring: obserwuj HRV rano, by ocenić gotowość organizmu.</li>
 </ol>
 
@@ -248,7 +248,7 @@ ${DISCLAIMER}
 <ul>
   <li>Krótki spacer po skończonej pracy.</li>
   <li>Przebranie się w „domowe" ubrania.</li>
-  <li>15-minutowa sesja GoodStim z filiżanką herbaty.</li>
+  <li>4-minutowa sesja GoodStim z filiżanką herbaty.</li>
 </ul>
 
 <h2>Dlaczego tVNS pasuje do tego momentu?</h2>
@@ -279,7 +279,7 @@ ${DISCLAIMER}
 
 <h2>Jak je połączyć?</h2>
 <ol>
-  <li>Załóż GoodStim i włącz 15-minutową sesję.</li>
+  <li>Załóż GoodStim i włącz 4-minutową sesję.</li>
   <li>W trakcie sesji prowadź prostą medytację oddechową.</li>
   <li>Skup uwagę na delikatnym odczuciu impulsu i rytmie oddechu.</li>
 </ol>
@@ -315,7 +315,7 @@ ${DISCLAIMER}
 
 <h2>Najczęstsze pytania</h2>
 <ul>
-  <li><strong>Jak długo trwa sesja?</strong> Standardowo 15 minut.</li>
+  <li><strong>Jak długo trwa sesja?</strong> 4 minuty.</li>
   <li><strong>Czy mogę używać codziennie?</strong> Tak, urządzenie jest przeznaczone do codziennego użytku.</li>
   <li><strong>Kiedy zobaczę efekty?</strong> To indywidualne — wiele osób zauważa różnicę w samopoczuciu po kilku tygodniach regularnych sesji.</li>
 </ul>

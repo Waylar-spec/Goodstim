@@ -7,7 +7,7 @@ const BASE = "https://goodstim.pl";
 // biorą się bezpośrednio z lib/products.ts (PRODUCTS), żeby feed nigdy nie rozjechał się ze stroną.
 const FEED_META: Record<string, { description: string; mpn: string; googleCategory: string; productType: string; link: string }> = {
   "vns-one": {
-    description: "Zaawansowany stymulator nerwu błędnego (tVNS) do codziennego użytku. 4 tryby pracy, 50 poziomów intensywności 1–50 mA, aplikacja iOS/Android, bateria na 24h, materiał hipoalergiczny. Certyfikaty CE/FCC/RoHS. Wysyłka InPost 20 zł.",
+    description: "Zaawansowany stymulator nerwu błędnego (tVNS) do codziennego użytku. 4 tryby pracy, 50 poziomów intensywności 1–50 mA, pilot w zestawie, 4-minutowe sesje, bateria na 24h, materiał hipoalergiczny. Certyfikaty CE/FCC/RoHS. Wysyłka InPost 20 zł.",
     mpn: "GS-VNS-ONE-001",
     googleCategory: "491", // Health & Beauty > Health Care
     productType: "Urządzenia wellness > Stymulatory nerwu błędnego",

@@ -22,7 +22,7 @@ const SHOP_ITEMS = [
   {
     name: "GoodStim",
     subtitle: "Stymulator nerwu błędnego",
-    image: "/product.png",
+    image: "/produkt-referencje/01-boczny-kat.webp",
     href: "/shop",
     comingSoon: false,
   },
