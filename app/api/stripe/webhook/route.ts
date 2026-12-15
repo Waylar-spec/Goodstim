@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { getDb } from "../../../lib/db";
 import { createAndSendInvoice } from "../../../lib/fakturownia";
 import { getTier } from "../../../lib/affiliate";
@@ -98,6 +98,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 // Protocol — niezależnie od tego, co zrobiła przeglądarka klienta.
 async function sendGA4Purchase(params: {
   clientId: string;
+  sessionId: string;
   gclid: string;
   orderNumber: string;
   total: number;
@@ -123,6 +124,9 @@ async function sendGA4Purchase(params: {
               name: "purchase",
               params: {
                 transaction_id: params.orderNumber,
+                // session_id łączy zakup z wizytą z reklamy — bez niego GA4 daje „Unassigned”
+                // i konwersja nie trafia do Google Ads.
+                ...(params.sessionId ? { session_id: params.sessionId, engagement_time_msec: 1 } : {}),
                 currency: "PLN",
                 value: params.total,
                 ...(params.gclid ? { gclid: params.gclid } : {}),
@@ -212,13 +216,15 @@ export async function POST(req: NextRequest) {
     }
 
     // Nie blokuje reszty webhooka — jeśli GA4 padnie, zamówienie i tak ma się przetworzyć dalej.
-    sendGA4Purchase({
+    // after(): Vercel może zamrozić funkcję zaraz po odpowiedzi, a niezaczekany fetch by przepadł.
+    after(() => sendGA4Purchase({
       clientId: meta.ga_client_id ?? "",
+      sessionId: meta.ga_session_id ?? "",
       gclid: meta.gclid ?? "",
       orderNumber,
       total: totalPln,
       items: items.map((i: { name: string; qty: number; price: number }) => ({ name: i.name, qty: i.qty, price: i.price })),
-    });
+    }));
 
     const base = process.env.NEXT_PUBLIC_BASE_URL ?? "";
 

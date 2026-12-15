@@ -47,6 +47,22 @@ function getGa4ClientId(): string {
   return parts.length >= 2 ? parts.slice(-2).join(".") : "";
 }
 
+// session_id GA4 z cookie _ga_<ID strumienia>. Bez niego zakup wysłany z webhooka (Measurement
+// Protocol) ląduje w GA4 jako „Unassigned” — Google Ads nie widzi, że przyszedł z reklamy.
+// Formaty: stary "GS1.1.<session_id>.<n>..." i nowy "GS2.1.s<session_id>$o<n>$g...".
+function getGa4SessionId(): string {
+  if (typeof document === "undefined") return "";
+  const streamId = (process.env.NEXT_PUBLIC_GA4_ID ?? "").replace(/^G-/, "");
+  if (!streamId) return "";
+  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)_ga_${streamId}=([^;]+)`));
+  if (!match) return "";
+  const value = decodeURIComponent(match[1]);
+  const gs2 = value.match(/^GS2\.\d+\.s(\d+)/);
+  if (gs2) return gs2[1];
+  const parts = value.split(".");
+  return parts[0] === "GS1" && /^\d+$/.test(parts[2] ?? "") ? parts[2] : "";
+}
+
 function CheckoutPageInner() {
   const [delivery, setDelivery] = useState<Delivery>("courier");
   const [firstName, setFirstName] = useState("");
@@ -257,6 +273,7 @@ function CheckoutPageInner() {
     discount_pct: discountPct > 0 ? String(discountPct) : "",
     affiliate_code: couponAffiliateCode || getAffiliateCode(),
     ga_client_id: getGa4ClientId(),
+    ga_session_id: getGa4SessionId(),
     gclid: getGclid(),
     items_json: JSON.stringify(items.map(({ product, qty }) => ({
       name: product.name, subtitle: product.subtitle, qty, price: product.price,
