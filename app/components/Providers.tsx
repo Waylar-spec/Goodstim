@@ -5,7 +5,6 @@ import { ReactNode, Suspense } from "react";
 import { Toaster } from "react-hot-toast";
 import SmoothScroll from "./SmoothScroll";
 import CookieBanner from "./CookieBanner";
-import SocialProof from "./SocialProof";
 import AffiliateTracker from "./AffiliateTracker";
 
 export default function Providers({ children }: { children: ReactNode }) {
@@ -36,7 +35,6 @@ export default function Providers({ children }: { children: ReactNode }) {
           }}
         />
         <CookieBanner />
-        <SocialProof />
       </SmoothScroll>
     </CartProvider>
   );

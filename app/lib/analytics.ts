@@ -1,12 +1,26 @@
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
 function gtag(event: string, params?: Record<string, unknown>) {
   if (typeof window === "undefined" || !window.gtag) return;
   window.gtag("event", event, params);
+}
+
+// Consent Mode v2 — wywoływane z bannera cookies. Domyślne „denied” ustawia skrypt w layout.tsx.
+export function updateConsent(granted: boolean) {
+  if (typeof window === "undefined") return;
+  const v = granted ? "granted" : "denied";
+  window.gtag?.("consent", "update", {
+    ad_storage: v,
+    ad_user_data: v,
+    ad_personalization: v,
+    analytics_storage: v,
+  });
+  window.fbq?.("consent", granted ? "grant" : "revoke");
 }
 
 export function trackViewItem(item: { id: string; name: string; price: number }) {

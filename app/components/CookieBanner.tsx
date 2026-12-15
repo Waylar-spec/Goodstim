@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { updateConsent } from "../lib/analytics";
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -13,11 +14,13 @@ export default function CookieBanner() {
 
   function accept() {
     localStorage.setItem("gs_cookie_consent", "all");
+    updateConsent(true);
     setVisible(false);
   }
 
   function decline() {
     localStorage.setItem("gs_cookie_consent", "necessary");
+    updateConsent(false);
     setVisible(false);
   }
 
@@ -28,7 +31,7 @@ export default function CookieBanner() {
       <div className="max-w-4xl mx-auto bg-surface-container border border-outline-variant/30 rounded-2xl shadow-2xl p-5 md:p-6 flex flex-col md:flex-row md:items-center gap-4">
         <div className="flex-1 min-w-0">
           <p className="text-sm text-on-surface leading-relaxed">
-            <span className="font-semibold text-primary">🍪 Używamy cookies</span> do analizy ruchu i personalizacji treści.
+            <span className="font-semibold text-primary">🍪 Używamy cookies</span> do analizy ruchu i mierzenia skuteczności reklam (Google, Meta).
             Więcej w{" "}
             <Link href="/polityka-prywatnosci" className="text-vibrant-teal underline">Polityce prywatności</Link>.
           </p>
