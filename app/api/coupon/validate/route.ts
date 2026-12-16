@@ -4,12 +4,13 @@ import { getDb } from "../../../lib/db";
 interface Coupon {
   discountPct: number;
   label: string;
+  freeShipping?: boolean;
 }
 
 // Promocyjne kody (PREMIERA10, GOODSTIM10) tymczasowo wyłączone — GSTEST99 zostaje jako
 // wewnętrzne narzędzie do testowania checkoutu, nigdzie nie jest promowane publicznie.
 const COUPONS: Record<string, Coupon> = {
-  GSTEST99: { discountPct: 99, label: "Zamówienie testowe 99%" },
+  GSTEST99: { discountPct: 99, label: "Zamówienie testowe 99% + darmowa wysyłka", freeShipping: true },
 };
 
 const AFFILIATE_DISCOUNT_PCT = 10;

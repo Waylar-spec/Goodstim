@@ -98,12 +98,14 @@ function CheckoutPageInner() {
   const [couponLabel, setCouponLabel] = useState("");
   const [discountPct, setDiscountPct] = useState(0);
   const [couponAffiliateCode, setCouponAffiliateCode] = useState("");
+  const [freeShipping, setFreeShipping] = useState(false);
   const { items, total, removeFromCart, setQty, clearCart, addToCart } = useCart();
   const searchParams = useSearchParams();
 
   const discountAmount = Math.round(total * discountPct / 100 * 100) / 100;
   const totalAfterDiscount = Math.max(0, total - discountAmount);
-  const totalWithShipping = items.length > 0 ? totalAfterDiscount + SHIPPING_FEE : 0;
+  const shippingFee = freeShipping ? 0 : SHIPPING_FEE;
+  const totalWithShipping = items.length > 0 ? totalAfterDiscount + shippingFee : 0;
   const amountGrosze = Math.round(totalWithShipping * 100);
   const [orderNumber, setOrderNumber] = useState("");
 
@@ -157,17 +159,20 @@ function CheckoutPageInner() {
         setDiscountPct(data.discountPct);
         setCouponLabel(data.label);
         setCouponAffiliateCode(data.affiliateCode ?? "");
+        setFreeShipping(data.freeShipping === true);
         setCouponState("ok");
       } else {
         setDiscountPct(0);
         setCouponLabel("");
         setCouponAffiliateCode("");
+        setFreeShipping(false);
         setCouponState("error");
       }
     } catch {
       setDiscountPct(0);
       setCouponLabel("");
       setCouponAffiliateCode("");
+      setFreeShipping(false);
       setCouponState("error");
     }
   }
@@ -279,7 +284,7 @@ function CheckoutPageInner() {
     company_name: companyName,
     nip: nip,
     order_number: orderNumber,
-    shipping_fee: String(SHIPPING_FEE),
+    shipping_fee: String(shippingFee),
     coupon_code: discountPct > 0 ? couponCode.toUpperCase() : "",
     discount_pct: discountPct > 0 ? String(discountPct) : "",
     affiliate_code: couponAffiliateCode || getAffiliateCode(),
@@ -422,8 +427,8 @@ function CheckoutPageInner() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                   {[
-                    { id: "courier" as Delivery, icon: "local_shipping", label: "InPost Kurier", sub: `1–2 dni robocze · ${formatPrice(SHIPPING_FEE)}` },
-                    { id: "inpost" as Delivery, icon: "inventory_2", label: "InPost Paczkomat", sub: `1–2 dni robocze · ${formatPrice(SHIPPING_FEE)}` },
+                    { id: "courier" as Delivery, icon: "local_shipping", label: "InPost Kurier", sub: `1–2 dni robocze · ${formatPrice(shippingFee)}` },
+                    { id: "inpost" as Delivery, icon: "inventory_2", label: "InPost Paczkomat", sub: `1–2 dni robocze · ${formatPrice(shippingFee)}` },
                   ].map((opt) => (
                     <button key={opt.id} type="button" onClick={() => { setDelivery(opt.id); setSelectedLocker(null); }}
                       className={`flex items-center gap-4 p-5 rounded-2xl border-2 transition-all text-left ${delivery === opt.id ? "border-vibrant-teal bg-white shadow-sm" : "border-outline-variant/30 bg-white hover:bg-surface-container-low"}`}
@@ -666,7 +671,7 @@ function CheckoutPageInner() {
                           <span>-{formatPrice(discountAmount)}</span>
                         </div>
                       )}
-                      <div className="flex justify-between text-base text-on-surface-variant"><span>Dostawa</span><span>{formatPrice(SHIPPING_FEE)}</span></div>
+                      <div className="flex justify-between text-base text-on-surface-variant"><span>Dostawa</span><span>{formatPrice(shippingFee)}</span></div>
                       <div className="flex justify-between font-montserrat text-xl font-bold text-primary pt-2"><span>Razem</span><span>{formatPrice(totalWithShipping)}</span></div>
 
                       {/* Kod rabatowy */}
@@ -677,7 +682,7 @@ function CheckoutPageInner() {
                               <Icon name="check_circle" className="text-[16px]" fill />
                               {couponLabel}
                             </span>
-                            <button onClick={() => { setCouponState("idle"); setDiscountPct(0); setCouponCode(""); setCouponLabel(""); }}
+                            <button onClick={() => { setCouponState("idle"); setDiscountPct(0); setFreeShipping(false); setCouponCode(""); setCouponLabel(""); setCouponAffiliateCode(""); }}
                               className="text-on-surface-variant hover:text-error text-xs">Usuń</button>
                           </div>
                         ) : (
