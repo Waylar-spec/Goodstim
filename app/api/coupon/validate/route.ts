@@ -7,11 +7,10 @@ interface Coupon {
   freeShipping?: boolean;
 }
 
-// Promocyjne kody (PREMIERA10, GOODSTIM10) tymczasowo wyłączone — GSTEST99 zostaje jako
-// wewnętrzne narzędzie do testowania checkoutu, nigdzie nie jest promowane publicznie.
-const COUPONS: Record<string, Coupon> = {
-  GSTEST99: { discountPct: 99, label: "Zamówienie testowe 99% + darmowa wysyłka", freeShipping: true },
-};
+// Promocyjne kody (PREMIERA10, GOODSTIM10) tymczasowo wyłączone. Testowy GSTEST99
+// (99% + darmowa wysyłka) usunięty po teście atrybucji GA4 — dodaj go tu ponownie na czas
+// kolejnego testu checkoutu i usuń zaraz po nim, bo działa dla każdego, kto go zna.
+const COUPONS: Record<string, Coupon> = {};
 
 const AFFILIATE_DISCOUNT_PCT = 10;
 
