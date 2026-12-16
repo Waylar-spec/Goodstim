@@ -63,6 +63,17 @@ function getGa4SessionId(): string {
   return parts[0] === "GS1" && /^\d+$/.test(parts[2] ?? "") ? parts[2] : "";
 }
 
+// Zgoda z bannera cookies (CookieBanner). Webhook przekazuje ją do Measurement Protocol,
+// żeby Google Ads wiedział, czy może użyć konwersji (EEA / Consent Mode v2).
+function getAdConsent(): "granted" | "denied" {
+  if (typeof window === "undefined") return "denied";
+  try {
+    return localStorage.getItem("gs_cookie_consent") === "all" ? "granted" : "denied";
+  } catch {
+    return "denied";
+  }
+}
+
 function CheckoutPageInner() {
   const [delivery, setDelivery] = useState<Delivery>("courier");
   const [firstName, setFirstName] = useState("");
@@ -274,6 +285,7 @@ function CheckoutPageInner() {
     affiliate_code: couponAffiliateCode || getAffiliateCode(),
     ga_client_id: getGa4ClientId(),
     ga_session_id: getGa4SessionId(),
+    ga_consent: getAdConsent(),
     gclid: getGclid(),
     items_json: JSON.stringify(items.map(({ product, qty }) => ({
       name: product.name, subtitle: product.subtitle, qty, price: product.price,

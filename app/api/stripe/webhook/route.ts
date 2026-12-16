@@ -99,6 +99,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 async function sendGA4Purchase(params: {
   clientId: string;
   sessionId: string;
+  // "granted" | "denied" z bannera cookies; "" = brak danych (stare zamówienia sprzed tego pola)
+  consent: string;
   gclid: string;
   orderNumber: string;
   total: number;
@@ -111,6 +113,14 @@ async function sendGA4Purchase(params: {
   // Bez prawdziwego client_id z cookie _ga zdarzenie i tak trafi do GA4, ale jako sesja
   // niepowiązana z resztą wizyty — lepsze to niż nic, więc generujemy losowy fallback.
   const clientId = params.clientId || crypto.randomUUID();
+  const denied = params.consent === "denied";
+  if (!params.clientId || !params.sessionId) {
+    // Bez _ga / _ga_<stream> (odrzucona zgoda, adblock) GA4 zapisze zakup jako „Unassigned”
+    // i Google Ads go nie dostanie — logujemy, żeby było to widać w logach Vercela.
+    console.warn(
+      `GA4 purchase ${params.orderNumber}: brak ${!params.clientId ? "client_id" : "session_id"} (zgoda: ${params.consent || "?"}) — sesja nie zostanie przypisana do źródła`
+    );
+  }
 
   try {
     await fetch(
@@ -119,6 +129,11 @@ async function sendGA4Purchase(params: {
         method: "POST",
         body: JSON.stringify({
           client_id: clientId,
+          // Consent Mode v2 dla Measurement Protocol: Google Ads w EEA użyje konwersji tylko
+          // przy ad_user_data = GRANTED. Brak pola (stare zamówienia) = zachowanie jak dotąd.
+          ...(params.consent
+            ? { consent: { ad_user_data: denied ? "DENIED" : "GRANTED", ad_personalization: denied ? "DENIED" : "GRANTED" } }
+            : {}),
           events: [
             {
               name: "purchase",
@@ -129,7 +144,7 @@ async function sendGA4Purchase(params: {
                 ...(params.sessionId ? { session_id: params.sessionId, engagement_time_msec: 1 } : {}),
                 currency: "PLN",
                 value: params.total,
-                ...(params.gclid ? { gclid: params.gclid } : {}),
+                ...(params.gclid && !denied ? { gclid: params.gclid } : {}),
                 items: params.items.map((i) => ({
                   item_name: i.name,
                   price: i.price,
@@ -220,6 +235,7 @@ export async function POST(req: NextRequest) {
     after(() => sendGA4Purchase({
       clientId: meta.ga_client_id ?? "",
       sessionId: meta.ga_session_id ?? "",
+      consent: meta.ga_consent ?? "",
       gclid: meta.gclid ?? "",
       orderNumber,
       total: totalPln,
