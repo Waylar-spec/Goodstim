@@ -1,7 +1,8 @@
 "use client";
 import { createContext, useContext, useReducer, useEffect, useMemo, useState, ReactNode } from "react";
 import type { Product } from "./products";
-import { DEVICE_ID, DEVICE_ADDITIONAL_ID, TRAVEL_CASE_ID, TRAVEL_CASE_BUNDLE_PRICE, DEVICE_ADDITIONAL_PRICE } from "./products";
+import { DEVICE_ID, DEVICE_ADDITIONAL_ID, getProduct } from "./products";
+import { unitPrice } from "./pricing";
 
 const STORAGE_KEY = "goodstim_cart";
 
@@ -93,16 +94,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const openCart = () => setCartOpen(true);
   const closeCart = () => setCartOpen(false);
 
+  // Dane produktów bierzemy zawsze z aktualnego katalogu, a nie z localStorage — inaczej klient
+  // ze starym koszykiem widziałby nieaktualną cenę, a serwer pobrałby aktualną.
   // Etui i dodatkowe urządzenie są w cenie promocyjnej tylko dopóki główne urządzenie jest
   // w koszyku — jeśli je usuniesz, obie pozycje automatycznie wracają do ceny standardowej.
   const items = useMemo(() => {
-    const hasDevice = state.items.some((i) => i.product.id === DEVICE_ID);
-    if (!hasDevice) return state.items;
-    return state.items.map((i) => {
-      if (i.product.id === TRAVEL_CASE_ID) return { ...i, product: { ...i.product, price: TRAVEL_CASE_BUNDLE_PRICE } };
-      if (i.product.id === DEVICE_ADDITIONAL_ID) return { ...i, product: { ...i.product, price: DEVICE_ADDITIONAL_PRICE } };
-      return i;
+    const fresh = state.items.flatMap((i) => {
+      const product = getProduct(i.product.id);
+      return product ? [{ ...i, product }] : [];
     });
+    const hasDevice = fresh.some((i) => i.product.id === DEVICE_ID);
+    return fresh.map((i) => ({ ...i, product: { ...i.product, price: unitPrice(i.product, hasDevice) } }));
   }, [state.items]);
 
   const total = items.reduce((s, i) => s + getLineTotal(i), 0);

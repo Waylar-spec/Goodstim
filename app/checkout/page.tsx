@@ -7,7 +7,8 @@ import { useSearchParams } from "next/navigation";
 import Icon from "../components/Icon";
 import Logo from "../components/Logo";
 import { useCart, getLineTotal } from "../lib/cart";
-import { formatPrice, getProduct, SHIPPING_FEE } from "../lib/products";
+import { formatPrice, getProduct } from "../lib/products";
+import { cartTotals } from "../lib/pricing";
 import StripeProvider from "../components/StripeProvider";
 import StripeCheckoutForm from "../components/StripeCheckoutForm";
 import InPostWidget from "../components/InPostWidget";
@@ -99,14 +100,22 @@ function CheckoutPageInner() {
   const [discountPct, setDiscountPct] = useState(0);
   const [couponAffiliateCode, setCouponAffiliateCode] = useState("");
   const [freeShipping, setFreeShipping] = useState(false);
-  const { items, total, removeFromCart, setQty, clearCart, addToCart } = useCart();
+  const { items, removeFromCart, setQty, clearCart, addToCart } = useCart();
   const searchParams = useSearchParams();
 
-  const discountAmount = Math.round(total * discountPct / 100 * 100) / 100;
-  const totalAfterDiscount = Math.max(0, total - discountAmount);
-  const shippingFee = freeShipping ? 0 : SHIPPING_FEE;
-  const totalWithShipping = items.length > 0 ? totalAfterDiscount + shippingFee : 0;
-  const amountGrosze = Math.round(totalWithShipping * 100);
+  // Ta sama funkcja liczy kwotę w /api/stripe/intent — tu tylko do wyświetlenia. Ceny w `items`
+  // są już cenami jednostkowymi (z rabatem zestawowym) policzonymi przez koszyk.
+  const totals = cartTotals(items.map(({ product, qty }) => ({ product, qty, unitPrice: product.price })), discountPct, freeShipping);
+  const discountAmount = totals.discount;
+  const totalAfterDiscount = Math.max(0, totals.subtotal - totals.discount);
+  const shippingFee = totals.shipping;
+  const totalWithShipping = items.length > 0 ? totals.total : 0;
+  const amountGrosze = items.length > 0 ? totals.totalGrosze : 0;
+  // Koszyk dla serwera: tylko ID i ilości — cenę i rabat serwer liczy sam.
+  const paymentCart = {
+    items: items.map(({ product, qty }) => ({ id: product.id, qty })),
+    couponCode: discountPct > 0 ? couponCode : "",
+  };
   const [orderNumber, setOrderNumber] = useState("");
 
   useEffect(() => {
@@ -284,17 +293,11 @@ function CheckoutPageInner() {
     company_name: companyName,
     nip: nip,
     order_number: orderNumber,
-    shipping_fee: String(shippingFee),
-    coupon_code: discountPct > 0 ? couponCode.toUpperCase() : "",
-    discount_pct: discountPct > 0 ? String(discountPct) : "",
     affiliate_code: couponAffiliateCode || getAffiliateCode(),
     ga_client_id: getGa4ClientId(),
     ga_session_id: getGa4SessionId(),
     ga_consent: getAdConsent(),
     gclid: getGclid(),
-    items_json: JSON.stringify(items.map(({ product, qty }) => ({
-      name: product.name, subtitle: product.subtitle, qty, price: product.price,
-    }))),
   };
 
   return (
@@ -553,6 +556,7 @@ function CheckoutPageInner() {
                     <StripeProvider amount={amountGrosze}>
                       <StripeCheckoutForm
                         totalGrosze={amountGrosze}
+                        cart={paymentCart}
                         email={email}
                         firstName={firstName}
                         metadata={metadata}
@@ -664,7 +668,7 @@ function CheckoutPageInner() {
                     )}
                     <hr className="border-outline-variant/20" />
                     <div className="space-y-3">
-                      <div className="flex justify-between text-base text-on-surface-variant"><span>Suma</span><span>{formatPrice(total)}</span></div>
+                      <div className="flex justify-between text-base text-on-surface-variant"><span>Suma</span><span>{formatPrice(totals.subtotal)}</span></div>
                       {discountPct > 0 && (
                         <div className="flex justify-between text-sm text-vibrant-teal font-semibold">
                           <span>Rabat ({couponCode.toUpperCase()}, -{discountPct}%)</span>

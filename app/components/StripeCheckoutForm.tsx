@@ -13,11 +13,13 @@ interface Props {
   email: string;
   firstName: string;
   metadata?: Record<string, string>;
+  // Same ID produktów, ilości i kod rabatowy — kwotę liczy serwer (/api/stripe/intent).
+  cart: { items: { id: string; qty: number }[]; couponCode: string };
   onBeforeSubmit?: () => boolean;
   onSuccess: () => void;
 }
 
-export default function StripeCheckoutForm({ totalGrosze, email, firstName, metadata, onBeforeSubmit, onSuccess }: Props) {
+export default function StripeCheckoutForm({ totalGrosze, email, firstName, metadata, cart, onBeforeSubmit, onSuccess }: Props) {
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
@@ -40,11 +42,20 @@ export default function StripeCheckoutForm({ totalGrosze, email, firstName, meta
     const intentRes = await fetch("/api/stripe/intent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount: totalGrosze, metadata }),
+      body: JSON.stringify({ cart, metadata }),
     });
-    const { clientSecret, error: intentErr } = await intentRes.json();
+    const { clientSecret, amount, error: intentErr } = await intentRes.json();
     if (intentErr || !clientSecret) {
-      setError("Nie udało się przygotować płatności. Spróbuj ponownie.");
+      setError(intentErr === "Nieprawidłowy kod rabatowy"
+        ? "Kod rabatowy jest już nieaktywny. Usuń go i spróbuj ponownie."
+        : "Nie udało się przygotować płatności. Spróbuj ponownie.");
+      setLoading(false);
+      return;
+    }
+    // Serwer policzył inną kwotę niż widzi klient (np. zmiana ceny w trakcie) — nie pobieraj
+    // pieniędzy „po cichu” w innej wysokości niż na ekranie.
+    if (amount !== totalGrosze) {
+      setError("Ceny w koszyku się zmieniły. Odśwież stronę i spróbuj ponownie.");
       setLoading(false);
       return;
     }
