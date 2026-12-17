@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../lib/db";
+import { sendTrackingEmail } from "../../../lib/emails/tracking";
 import { cookies } from "next/headers";
+import { verifyAdminToken, ADMIN_COOKIE } from "../../../lib/adminAuth";
 
 async function isAuthed() {
   const jar = await cookies();
-  return jar.get("gs_admin")?.value === process.env.ADMIN_PASSWORD;
+  return verifyAdminToken(jar.get(ADMIN_COOKIE)?.value);
 }
 
 // Rozdziela "Ulica 12/3" na ulicę i numer domu/mieszkania — ShipX wymaga tych pól osobno dla kuriera.
@@ -109,18 +111,13 @@ export async function POST(req: NextRequest) {
     await sql`UPDATE orders SET tracking_number = ${data.tracking_number}, shipment_id = ${shipmentId}, status = 'shipped', updated_at = NOW() WHERE id = ${order_id}`;
 
     if (order.customer_email) {
-      const base = process.env.NEXT_PUBLIC_BASE_URL ?? "";
-      await fetch(`${base}/api/email/tracking`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: order.customer_email,
-          firstName: (order.customer_name ?? "Kliencie").split(" ")[0],
-          orderNumber: order.order_number,
-          trackingNumber: data.tracking_number,
-          deliveryMethod: order.delivery_method,
-        }),
-      }).catch(e => console.error("Tracking email error:", e));
+      await sendTrackingEmail({
+        email: order.customer_email,
+        firstName: (order.customer_name ?? "Kliencie").split(" ")[0],
+        orderNumber: order.order_number,
+        trackingNumber: data.tracking_number,
+        deliveryMethod: order.delivery_method,
+      });
     }
   } else {
     await sql`UPDATE orders SET shipment_id = ${shipmentId}, updated_at = NOW() WHERE id = ${order_id}`;

@@ -4,6 +4,8 @@ import { getDb } from "../../../lib/db";
 import { createAndSendInvoice } from "../../../lib/fakturownia";
 import { getTier } from "../../../lib/affiliate";
 import { Resend } from "resend";
+import { sendOrderConfirmationEmail } from "../../../lib/emails/order";
+import { escapeHtml } from "../../../lib/emails/escape";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const ADMIN_EMAIL = "wojtekdymek95@gmail.com";
@@ -18,9 +20,14 @@ export function adminOrderEmailHtml(params: {
   items: { name: string; qty: number }[];
   total: number;
 }) {
-  const { orderNumber, customerName, customerEmail, customerPhone, deliveryMethod, lockerPoint, items, total } = params;
-  const delivery = deliveryMethod === "inpost" ? `InPost Paczkomat — ${lockerPoint || "?"}` : "InPost Kurier";
-  const itemsList = items.map(i => `${i.name} ×${i.qty}`).join(", ");
+  // Dane klienta pochodzą z formularza — escapujemy, żeby nie dało się wstrzyknąć HTML do maila admina.
+  const { deliveryMethod, total } = params;
+  const orderNumber = escapeHtml(params.orderNumber);
+  const customerName = escapeHtml(params.customerName);
+  const customerEmail = escapeHtml(params.customerEmail);
+  const customerPhone = escapeHtml(params.customerPhone);
+  const delivery = deliveryMethod === "inpost" ? `InPost Paczkomat — ${escapeHtml(params.lockerPoint) || "?"}` : "InPost Kurier";
+  const itemsList = escapeHtml(params.items.map(i => `${i.name} ×${i.qty}`).join(", "));
   const messages = [
     "Ktoś właśnie uwierzył w GoodStim. Czas działać! 💪",
     "Kolejny człowiek na drodze do lepszego snu i spokoju. 🌙",
@@ -242,8 +249,6 @@ export async function POST(req: NextRequest) {
       items: items.map((i: { name: string; qty: number; price: number }) => ({ name: i.name, qty: i.qty, price: i.price })),
     }));
 
-    const base = process.env.NEXT_PUBLIC_BASE_URL ?? "";
-
     // Zamówienie doszło do skutku — nie wysyłaj już przypomnienia o porzuconym koszyku dla tego maila
     if (meta.customer_email) {
       try {
@@ -300,23 +305,15 @@ export async function POST(req: NextRequest) {
 
     // Email potwierdzenia do klienta — nie może zablokować maila do admina poniżej.
     if (meta.customer_email) {
-      try {
-        await fetch(`${base}/api/email/order`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: meta.customer_email,
-            firstName: (meta.customer_name ?? "Kliencie").split(" ")[0],
-            orderNumber,
-            items,
-            total: totalPln,
-            deliveryMethod: meta.delivery_method ?? "courier",
-            lockerPoint: meta.inpost_locker ?? "",
-          }),
-        });
-      } catch (emailErr) {
-        console.error("Customer email error:", emailErr);
-      }
+      await sendOrderConfirmationEmail({
+        email: meta.customer_email,
+        firstName: (meta.customer_name ?? "Kliencie").split(" ")[0],
+        orderNumber,
+        items,
+        total: totalPln,
+        deliveryMethod: meta.delivery_method ?? "courier",
+        lockerPoint: meta.inpost_locker ?? "",
+      });
     }
 
     // Powiadomienie dla admina

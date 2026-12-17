@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { getDb } from "../../../lib/db";
 import { cookies } from "next/headers";
+import { verifyAdminToken, ADMIN_COOKIE } from "../../../lib/adminAuth";
 
 async function isAuthed() {
   const jar = await cookies();
-  return jar.get("gs_admin")?.value === process.env.ADMIN_PASSWORD;
+  return verifyAdminToken(jar.get(ADMIN_COOKIE)?.value);
 }
 
 // Tymczasowy endpoint do ręcznego wstawienia testowego zamówienia firmowego —

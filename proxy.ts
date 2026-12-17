@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { verifyAdminToken, ADMIN_COOKIE } from "./app/lib/adminAuth";
 
 // Sekretny klucz do podglądu prawdziwej strony podczas maintenance.
 // Wejdź na https://goodstim.pl/?preview=gs-podglad-2026 — ustawi ciasteczko
@@ -10,8 +11,7 @@ export function proxy(req: NextRequest) {
 
   // Ochrona panelu admin — sprawdź przed maintenance
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    const adminCookie = req.cookies.get("gs_admin")?.value;
-    if (!adminCookie || adminCookie !== process.env.ADMIN_PASSWORD) {
+    if (!verifyAdminToken(req.cookies.get(ADMIN_COOKIE)?.value)) {
       const url = req.nextUrl.clone();
       url.pathname = "/admin/login";
       url.search = "";

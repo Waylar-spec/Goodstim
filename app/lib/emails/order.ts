@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { NextRequest, NextResponse } from "next/server";
+import { escapeHtml } from "./escape";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -13,7 +13,11 @@ function orderEmailHtml(params: {
   deliveryMethod?: string;
   lockerPoint?: string;
 }) {
-  const { firstName, orderNumber, items, total, deliveryMethod, lockerPoint } = params;
+  const { total, deliveryMethod } = params;
+  const firstName = escapeHtml(params.firstName);
+  const orderNumber = escapeHtml(params.orderNumber);
+  const lockerPoint = escapeHtml(params.lockerPoint);
+  const items = params.items.map((i) => ({ ...i, name: escapeHtml(i.name), subtitle: escapeHtml(i.subtitle) }));
   const formatPLN = (n: number) =>
     new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" }).format(n);
 
@@ -111,34 +115,29 @@ function orderEmailHtml(params: {
 </html>`;
 }
 
-export async function POST(req: NextRequest) {
+// Wywoływane bezpośrednio z webhooka Stripe. Wcześniej był to publiczny endpoint
+// /api/email/order, przez który każdy mógł wysłać dowolny „potwierdzenie zamówienia” na dowolny adres.
+// Nie rzuca wyjątków — błąd maila nie może zatrzymać reszty webhooka.
+export async function sendOrderConfirmationEmail(params: {
+  email: string;
+  firstName: string;
+  orderNumber: string;
+  items: OrderItem[];
+  total: number;
+  deliveryMethod?: string;
+  lockerPoint?: string;
+}) {
+  const { email, firstName, orderNumber, items, total, deliveryMethod, lockerPoint } = params;
+  if (!email || !items?.length) return;
   try {
-    const body = await req.json();
-    const { email, firstName, orderNumber, items, total, deliveryMethod, lockerPoint } = body as {
-      email: string;
-      firstName: string;
-      orderNumber: string;
-      items: OrderItem[];
-      total: number;
-      deliveryMethod?: string;
-      lockerPoint?: string;
-    };
-
-    if (!email || !firstName || !items?.length) {
-      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
-    }
-
     const { error } = await resend.emails.send({
       from: process.env.RESEND_FROM ?? "GoodStim <onboarding@resend.dev>",
       to: email,
       subject: `Potwierdzenie zamówienia #${orderNumber} — GoodStim`,
-      html: orderEmailHtml({ firstName, orderNumber, items, total, deliveryMethod, lockerPoint }),
+      html: orderEmailHtml({ firstName: firstName || "Kliencie", orderNumber, items, total, deliveryMethod, lockerPoint }),
     });
-
-    if (error) return NextResponse.json({ error }, { status: 500 });
-
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    return NextResponse.json({ error: String(err) }, { status: 500 });
+    if (error) console.error("Customer email error:", error);
+  } catch (e) {
+    console.error("Customer email error:", e);
   }
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { cookies } from "next/headers";
+import { verifyAdminToken, ADMIN_COOKIE } from "../../../lib/adminAuth";
 import { adminOrderEmailHtml } from "../../stripe/webhook/route";
 import { PRODUCTS, SHIPPING_FEE } from "../../../lib/products";
 
@@ -9,7 +10,7 @@ const TEST_TOTAL = PRODUCTS.find((p) => p.id === "vns-one")!.price + SHIPPING_FE
 
 async function isAuthed() {
   const jar = await cookies();
-  return jar.get("gs_admin")?.value === process.env.ADMIN_PASSWORD;
+  return verifyAdminToken(jar.get(ADMIN_COOKIE)?.value);
 }
 
 export async function GET() {

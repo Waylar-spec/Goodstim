@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { NextRequest, NextResponse } from "next/server";
+import { escapeHtml } from "./escape";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -9,9 +9,12 @@ function trackingEmailHtml(params: {
   trackingNumber: string;
   deliveryMethod: string;
 }) {
-  const { firstName, orderNumber, trackingNumber, deliveryMethod } = params;
+  const { deliveryMethod } = params;
+  const firstName = escapeHtml(params.firstName);
+  const orderNumber = escapeHtml(params.orderNumber);
+  const trackingNumber = escapeHtml(params.trackingNumber);
   const isPaczkomat = deliveryMethod === "inpost";
-  const trackingUrl = `https://inpost.pl/sledzenie-przesylek?number=${trackingNumber}`;
+  const trackingUrl = `https://inpost.pl/sledzenie-przesylek?number=${encodeURIComponent(params.trackingNumber)}`;
 
   return `<!DOCTYPE html>
 <html lang="pl">
@@ -68,31 +71,26 @@ function trackingEmailHtml(params: {
 </html>`;
 }
 
-export async function POST(req: NextRequest) {
+// Wywoływane bezpośrednio z /api/admin/label i /api/admin/label/check (za logowaniem admina).
+// Wcześniej był to publiczny endpoint /api/email/tracking. Nie rzuca wyjątków.
+export async function sendTrackingEmail(params: {
+  email: string;
+  firstName: string;
+  orderNumber: string;
+  trackingNumber: string;
+  deliveryMethod: string;
+}) {
+  const { email, firstName, orderNumber, trackingNumber, deliveryMethod } = params;
+  if (!email || !trackingNumber) return;
   try {
-    const body = await req.json();
-    const { email, firstName, orderNumber, trackingNumber, deliveryMethod } = body as {
-      email: string;
-      firstName: string;
-      orderNumber: string;
-      trackingNumber: string;
-      deliveryMethod: string;
-    };
-
-    if (!email || !trackingNumber) {
-      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
-    }
-
     const { error } = await resend.emails.send({
       from: process.env.RESEND_FROM ?? "GoodStim <onboarding@resend.dev>",
       to: email,
       subject: `Twoja paczka jedzie! Numer śledzenia: ${trackingNumber}`,
       html: trackingEmailHtml({ firstName, orderNumber, trackingNumber, deliveryMethod }),
     });
-
-    if (error) return NextResponse.json({ error }, { status: 500 });
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    return NextResponse.json({ error: String(err) }, { status: 500 });
+    if (error) console.error("Tracking email error:", error);
+  } catch (e) {
+    console.error("Tracking email error:", e);
   }
 }

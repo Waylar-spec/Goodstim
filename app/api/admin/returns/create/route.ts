@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../../lib/db";
 import { processReturnRequest, type OrderRow } from "../../../../lib/returns";
 import { cookies } from "next/headers";
+import { verifyAdminToken, ADMIN_COOKIE } from "../../../../lib/adminAuth";
 
 async function isAdmin() {
   const jar = await cookies();
-  return jar.get("gs_admin")?.value === process.env.ADMIN_PASSWORD;
+  return verifyAdminToken(jar.get(ADMIN_COOKIE)?.value);
 }
 
 // Ręczne zgłoszenie zwrotu z panelu admina — celowo pomija limit dni z /api/returns/request,

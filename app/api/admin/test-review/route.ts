@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { verifyAdminToken, ADMIN_COOKIE } from "../../../lib/adminAuth";
 import { Resend } from "resend";
 import { getDb } from "../../../lib/db";
 import { reviewRequestEmailHtml } from "../../cron/review-requests/route";
@@ -9,7 +10,7 @@ const TEST_EMAIL = "wojtekdymek95@gmail.com";
 
 async function isAuthed() {
   const jar = await cookies();
-  return jar.get("gs_admin")?.value === process.env.ADMIN_PASSWORD;
+  return verifyAdminToken(jar.get(ADMIN_COOKIE)?.value);
 }
 
 export async function GET() {
