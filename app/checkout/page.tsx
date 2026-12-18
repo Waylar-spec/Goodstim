@@ -12,7 +12,7 @@ import { cartTotals } from "../lib/pricing";
 import StripeProvider from "../components/StripeProvider";
 import StripeCheckoutForm from "../components/StripeCheckoutForm";
 import InPostWidget from "../components/InPostWidget";
-import { trackBeginCheckout } from "../lib/analytics";
+import { trackBeginCheckout, flushPendingPurchase } from "../lib/analytics";
 
 type Delivery = "courier" | "inpost";
 
@@ -262,9 +262,9 @@ function CheckoutPageInner() {
   ];
 
   async function sendConfirmation() {
-    // GA4 "purchase" wysyła teraz wyłącznie webhook Stripe (server-side, przez Measurement
-    // Protocol) — niezawodny niezależnie od adblocków/Safari ITP/zamkniętej karty. Nie
-    // duplikujemy go tutaj.
+    // GA4 „purchase” z przeglądarki (przypisanie do źródła wizyty). Webhook wysyła ten sam
+    // transaction_id z opóźnieniem jako zapas — GA4 zostawi jeden. Patrz lib/analytics.ts.
+    flushPendingPurchase();
     if (newsletterAccepted && email) {
       await fetch("/api/email/newsletter", {
         method: "POST",
@@ -557,6 +557,11 @@ function CheckoutPageInner() {
                       <StripeCheckoutForm
                         totalGrosze={amountGrosze}
                         cart={paymentCart}
+                        purchase={{
+                          orderId: orderNumber,
+                          value: totalWithShipping,
+                          items: items.map(({ product, qty }) => ({ id: product.id, name: product.name, qty, price: product.price })),
+                        }}
                         email={email}
                         firstName={firstName}
                         metadata={metadata}

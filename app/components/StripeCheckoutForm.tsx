@@ -7,6 +7,7 @@ import {
   useElements,
 } from "@stripe/react-stripe-js";
 import Icon from "./Icon";
+import { rememberPendingPurchase, type PendingPurchase } from "../lib/analytics";
 
 interface Props {
   totalGrosze: number;
@@ -15,11 +16,13 @@ interface Props {
   metadata?: Record<string, string>;
   // Same ID produktów, ilości i kod rabatowy — kwotę liczy serwer (/api/stripe/intent).
   cart: { items: { id: string; qty: number }[]; couponCode: string };
+  // Dane do zdarzenia GA4 „purchase” wysyłanego z przeglądarki po udanej płatności.
+  purchase: PendingPurchase;
   onBeforeSubmit?: () => boolean;
   onSuccess: () => void;
 }
 
-export default function StripeCheckoutForm({ totalGrosze, email, firstName, metadata, cart, onBeforeSubmit, onSuccess }: Props) {
+export default function StripeCheckoutForm({ totalGrosze, email, firstName, metadata, cart, purchase, onBeforeSubmit, onSuccess }: Props) {
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
@@ -59,6 +62,8 @@ export default function StripeCheckoutForm({ totalGrosze, email, firstName, meta
       setLoading(false);
       return;
     }
+
+    rememberPendingPurchase(purchase);
 
     const { error: confirmErr } = await stripe.confirmPayment({
       elements,

@@ -98,6 +98,7 @@ export function adminOrderEmailHtml(params: {
 }
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const GA4_SERVER_PURCHASE_DELAY_MS = 20_000;
 
 // Śledzenie GA4/Google Ads po stronie przeglądarki gubi część realnych zakupów — adblocki,
 // Safari ITP, zamknięcie karty w trakcie przekierowania 3D Secure. Ten webhook wie o zamówieniu
@@ -148,7 +149,10 @@ async function sendGA4Purchase(params: {
                 transaction_id: params.orderNumber,
                 // session_id łączy zakup z wizytą z reklamy — bez niego GA4 daje „Unassigned”
                 // i konwersja nie trafia do Google Ads.
-                ...(params.sessionId ? { session_id: params.sessionId, engagement_time_msec: 1 } : {}),
+                // Liczba, nie tekst — tak samo jak ga_session_id wysyłane przez gtag.
+                ...(params.sessionId && /^\d+$/.test(params.sessionId)
+                  ? { session_id: Number(params.sessionId), engagement_time_msec: 1 }
+                  : {}),
                 currency: "PLN",
                 value: params.total,
                 ...(params.gclid && !denied ? { gclid: params.gclid } : {}),
@@ -239,15 +243,21 @@ export async function POST(req: NextRequest) {
 
     // Nie blokuje reszty webhooka — jeśli GA4 padnie, zamówienie i tak ma się przetworzyć dalej.
     // after(): Vercel może zamrozić funkcję zaraz po odpowiedzi, a niezaczekany fetch by przepadł.
-    after(() => sendGA4Purchase({
-      clientId: meta.ga_client_id ?? "",
-      sessionId: meta.ga_session_id ?? "",
-      consent: meta.ga_consent ?? "",
-      gclid: meta.gclid ?? "",
-      orderNumber,
-      total: totalPln,
-      items: items.map((i: { name: string; qty: number; price: number }) => ({ name: i.name, qty: i.qty, price: i.price })),
-    }));
+    // Ten zakup to zapas: główny wysyła przeglądarka (lepsze przypisanie źródła). GA4 przy tym samym
+    // transaction_id zostawia wcześniejsze zdarzenie, więc czekamy, żeby przeglądarka zdążyła pierwsza.
+    // Czekanie nie zużywa CPU funkcji.
+    after(async () => {
+      await new Promise((r) => setTimeout(r, GA4_SERVER_PURCHASE_DELAY_MS));
+      await sendGA4Purchase({
+        clientId: meta.ga_client_id ?? "",
+        sessionId: meta.ga_session_id ?? "",
+        consent: meta.ga_consent ?? "",
+        gclid: meta.gclid ?? "",
+        orderNumber,
+        total: totalPln,
+        items: items.map((i: { name: string; qty: number; price: number }) => ({ name: i.name, qty: i.qty, price: i.price })),
+      });
+    });
 
     // Zamówienie doszło do skutku — nie wysyłaj już przypomnienia o porzuconym koszyku dla tego maila
     if (meta.customer_email) {

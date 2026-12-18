@@ -55,21 +55,56 @@ export function trackBeginCheckout(
   });
 }
 
-export function trackPurchase(
-  orderId: string,
-  value: number,
-  items: Array<{ name: string; qty: number; price: number }>
-) {
+export type PendingPurchase = {
+  orderId: string;
+  value: number;
+  items: Array<{ id: string; name: string; qty: number; price: number }>;
+};
+
+export function trackPurchase(purchase: PendingPurchase) {
   gtag("purchase", {
-    transaction_id: orderId,
+    transaction_id: purchase.orderId,
     currency: "PLN",
-    value,
-    items: items.map((item) => ({
+    value: purchase.value,
+    items: purchase.items.map((item) => ({
+      item_id: item.id,
       item_name: item.name,
       price: item.price,
-      quantity: item.qty ?? 1,
+      quantity: item.qty,
     })),
   });
+}
+
+// Zakup wysyłamy z przeglądarki, bo tylko tak GA4 na pewno przypisze go do sesji, z której klient
+// przyszedł (reklama, ChatGPT, wyszukiwarka) — zakup z serwera (webhook, Measurement Protocol) potrafi
+// wylądować jako „(unassigned imported)”. Webhook wysyła ten sam transaction_id z opóźnieniem jako
+// zapas; GA4 usuwa duplikat i zostawia wcześniejszy, czyli ten z przeglądarki.
+//
+// Dane zakupu zapisujemy przed potwierdzeniem płatności, bo BLIK / Przelewy24 / 3D Secure mogą
+// przekierować na /checkout/success i wtedy strona kasy już nie istnieje.
+const PENDING_PURCHASE_KEY = "gs_pending_purchase";
+const SENT_PURCHASES_KEY = "gs_sent_purchases";
+
+export function rememberPendingPurchase(purchase: PendingPurchase) {
+  try {
+    sessionStorage.setItem(PENDING_PURCHASE_KEY, JSON.stringify(purchase));
+  } catch {}
+}
+
+// Wysyła zapamiętany zakup raz — odświeżenie strony sukcesu nie zdubluje go.
+export function flushPendingPurchase() {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = sessionStorage.getItem(PENDING_PURCHASE_KEY);
+    sessionStorage.removeItem(PENDING_PURCHASE_KEY);
+    if (!raw) return;
+    const purchase = JSON.parse(raw) as PendingPurchase;
+    if (!purchase?.orderId) return;
+    const sent: string[] = JSON.parse(localStorage.getItem(SENT_PURCHASES_KEY) ?? "[]");
+    if (sent.includes(purchase.orderId)) return;
+    trackPurchase(purchase);
+    localStorage.setItem(SENT_PURCHASES_KEY, JSON.stringify([...sent, purchase.orderId].slice(-20)));
+  } catch {}
 }
 
 export function trackViewCart(

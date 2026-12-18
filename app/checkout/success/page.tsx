@@ -7,6 +7,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import Icon from "../../components/Icon";
 import Logo from "../../components/Logo";
 import { useCart } from "../../lib/cart";
+import { flushPendingPurchase } from "../../lib/analytics";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -33,7 +34,9 @@ function SuccessInner() {
 
       if (status === "succeeded" || status === "processing") {
         setView(status === "succeeded" ? "success" : "processing");
-        // GA4 "purchase" wysyła webhook Stripe (server-side) — nie duplikujemy go tutaj.
+        // GA4 „purchase” z przeglądarki po powrocie z BLIK / Przelewy24 / 3D Secure — tylko dla
+        // zaksięgowanej płatności. Webhook wysyła ten sam transaction_id jako zapas (patrz lib/analytics.ts).
+        if (status === "succeeded") flushPendingPurchase();
         clearCart();
       } else {
         setView("failed");
